@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"go-user-service/pkg/jwt"
+	"deNetTest/pkg/jwt"
 )
 
 func AuthMiddleware(next http.HandlerFunc) http.HandlerFunc {
@@ -28,8 +28,7 @@ func AuthMiddleware(next http.HandlerFunc) http.HandlerFunc {
 			return
 		}
 
-		ctx := r.Context()
-		ctx = context.WithValue(ctx, "userID", claims.UserID)
+		ctx := context.WithValue(r.Context(), "userID", claims.UserID)
 		next(w, r.WithContext(ctx))
 	}
 }

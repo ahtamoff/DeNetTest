@@ -1,19 +1,24 @@
 package handler
 
 import (
-	"context"
+	"deNetTest/internal/model"
 	"encoding/json"
 	"net/http"
 	"strconv"
-
-	"go-user-service/internal/service"
 )
 
-type UserHandler struct {
-	service service.UserService
+type UserService interface {
+	GetUserStatus(id uint) (*model.User, error)
+	GetLeaderboard(limit int) ([]model.User, error)
+	CompleteTask(id uint) error
+	SetReferrer(userID uint, referrerCode string) error
 }
 
-func NewUserHandler(service service.UserService) *UserHandler {
+type UserHandler struct {
+	service UserService
+}
+
+func NewUserHandler(service UserService) *UserHandler {
 	return &UserHandler{service: service}
 }
 

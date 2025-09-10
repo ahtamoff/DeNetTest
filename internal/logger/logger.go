@@ -1,8 +1,8 @@
 package logger
 
 import (
+	"log/slog"
 	"os"
-	"slog"
 	"strings"
 )
 

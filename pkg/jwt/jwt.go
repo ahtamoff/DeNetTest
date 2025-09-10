@@ -12,7 +12,7 @@ var jwtKey = []byte(os.Getenv("JWT_SECRET"))
 type Claims struct {
 	UserID uint `json:"user_id"`
 	jwt.RegisteredClaims
-	jwt.StandardClaims
+	jwt.ClaimStrings
 }
 
 func GenerateToken(userID uint) (string, error) {
