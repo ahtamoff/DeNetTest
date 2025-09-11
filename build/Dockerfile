@@ -1,16 +1,11 @@
- FROM registry.sovcombank.group/web-ecom/golang-1.23-alpine-certs:latest AS builder
+FROM golang:1.24-alpine AS builder
+WORKDIR /app
+COPY . .
+RUN go mod download
+RUN go build -o main ./cmd/rest/main.go
 
- WORKDIR /app
- COPY . .
- RUN go mod download
- RUN go build -o main ./cmd/rest/main.go
-
- FROM registry.sovcombank.group/web-ecom/golang-1.23-alpine-certs:latest
- RUN apk --no-cache add ca-certificates
- RUN apk add --no-cache tzdata
- WORKDIR /root/
- COPY --from=builder /app/main .
- COPY --from=builder /usr/share/zoneinfo /usr/share/zoneinfo
-
- EXPOSE 8080
- CMD ["./main"]
+FROM golang:1.24-alpine
+WORKDIR /root/
+COPY --from=builder /app/main .
+EXPOSE 8080
+CMD ["./main"]
